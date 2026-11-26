@@ -9,3 +9,6 @@ description = "Pure-Rust LMQL query parser, token-level constraint mask evaluato
 regex.workspace = true
 serde.workspace = true
 thiserror.workspace = true
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }

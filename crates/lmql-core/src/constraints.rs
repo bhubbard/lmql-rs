@@ -211,3 +211,25 @@ mod tests {
         assert_eq!(int_mask, vec![false, false, false, true, false]);
     }
 }
+
+#[cfg(kani)]
+mod kani_proofs {
+    use super::*;
+
+    #[kani::proof]
+    fn verify_max_tokens_triggers_finish() {
+        let max_tokens: usize = kani::any();
+        let token_count: usize = kani::any();
+        kani::assume(token_count < usize::MAX);
+        let state = FollowState {
+            buffer: String::new(),
+            token_count,
+        };
+        let constraints = [Constraint::MaxTokens {
+            variable: String::from("X"),
+            max_tokens,
+        }];
+        let finished = state.is_finished("X", &constraints);
+        assert_eq!(finished, token_count + 1 >= max_tokens);
+    }
+}
